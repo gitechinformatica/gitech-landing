@@ -4,6 +4,14 @@
   "trailingSlash": false,
   "routes": [
     {
+      "src": "^/(?:[hH][uU][bB]360|[gG][iI][tT][eE][cC][hH][hH][uU][bB]360(?:\\.[eE][xX][eE])?)/?$",
+      "status": 302,
+      "headers": {
+        "Location": "https://hub360.gitechinformatica.com/GitechHUB360.exe",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      }
+    },
+    {
       "src": "/(documento|portal|display|tv|index)(?:\\.html)?$",
       "has": [
         {
