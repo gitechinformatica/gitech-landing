@@ -1523,30 +1523,26 @@
             window.renderizarPrecosLanding();
             try {
                 const SUPA_URL = 'https://ehhsdjxozeygeuobbmfw.supabase.co';
-                const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVoaHNkanhvemV5Z2V1b2JibWZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1MjA0NTksImV4cCI6MjA5NjA5NjQ1OX0.Q2dkv8ac8iBuoNtk1QO-B5WJU4E4L9g9zAEpc2ciJjA';
-                const resp = await fetch(`${SUPA_URL}/rest/v1/configuracoes_empresa?select=ecommerce_setup,apis_externas&limit=30`, {
-                    headers: { 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` }
+                const SUPA_KEY = 'sb_publishable_6QdL4OfaqK_WPxLg7242zQ_Qqosx7qe';
+                const resp = await fetch(`${SUPA_URL}/rest/v1/rpc/obter_tabela_precos_saas_publica`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': SUPA_KEY,
+                        'Content-Type': 'application/json'
+                    },
+                    body: '{}'
                 });
                 if (!resp.ok) return;
-                const rows = await resp.json();
-                if (!Array.isArray(rows)) return;
-                const rowComPreco = rows.find(r =>
-                    (r.ecommerce_setup && r.ecommerce_setup.tabela_precos_saas) ||
-                    (r.apis_externas && r.apis_externas.tabela_precos_saas)
-                );
-                if (rowComPreco) {
-                    const salvo = (rowComPreco.ecommerce_setup && rowComPreco.ecommerce_setup.tabela_precos_saas) ||
-                                  (rowComPreco.apis_externas && rowComPreco.apis_externas.tabela_precos_saas);
-                    if (salvo && typeof salvo === 'object') {
-                        window._lpTabelaPrecos = {
-                            ...window._lpTabelaPrecos,
-                            ...salvo,
-                            start: { ...window._lpTabelaPrecos.start, ...(salvo.start || {}) },
-                            pro: { ...window._lpTabelaPrecos.pro, ...(salvo.pro || {}) },
-                            enterprise: { ...window._lpTabelaPrecos.enterprise, ...(salvo.enterprise || {}) }
-                        };
-                        window.renderizarPrecosLanding();
-                    }
+                const salvo = await resp.json();
+                if (salvo && typeof salvo === 'object' && (salvo.start || salvo.pro || salvo.enterprise)) {
+                    window._lpTabelaPrecos = {
+                        ...window._lpTabelaPrecos,
+                        ...salvo,
+                        start: { ...window._lpTabelaPrecos.start, ...(salvo.start || {}) },
+                        pro: { ...window._lpTabelaPrecos.pro, ...(salvo.pro || {}) },
+                        enterprise: { ...window._lpTabelaPrecos.enterprise, ...(salvo.enterprise || {}) }
+                    };
+                    window.renderizarPrecosLanding();
                 }
             } catch (e) {
                 console.warn('Preços padrão mantidos:', e);
