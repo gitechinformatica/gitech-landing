@@ -1,0 +1,56 @@
+name: Deploy Landing Page para AWS S3
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verificar segredos AWS configurados
+        id: chk
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        run: |
+          if [ -n "$AWS_ACCESS_KEY_ID" ]; then
+            echo "has_aws=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_aws=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Baixar codigo do repositorio
+        if: steps.chk.outputs.has_aws == 'true'
+        uses: actions/checkout@v4
+
+      - name: Configurar credenciais AWS
+        if: steps.chk.outputs.has_aws == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Sincronizar Landing Page com o S3
+        if: steps.chk.outputs.has_aws == 'true'
+        run: |
+          aws s3 sync ./ s3://gitechupdates/landing/ \
+            --exclude ".git/*" \
+            --exclude ".github/*" \
+            --exclude "vercel.json" \
+            --exclude "*.md" \
+            --cache-control "public, max-age=31536000"
+
+          for file in *.html; do
+            [ -f "$file" ] || continue
+            aws s3 cp "$file" "s3://gitechupdates/landing/$file" --cache-control "no-cache, no-store, must-revalidate" --content-type "text/html; charset=utf-8"
+            clean_name="${file%.html}"
+            aws s3 cp "$file" "s3://gitechupdates/landing/$clean_name" --cache-control "no-cache, no-store, must-revalidate" --content-type "text/html; charset=utf-8"
+          done
+
+          for meta in manifest.json robots.txt sitemap.xml; do
+            [ -f "$meta" ] || continue
+            aws s3 cp "$meta" "s3://gitechupdates/landing/$meta" --cache-control "public, max-age=3600"
+          done
