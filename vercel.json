@@ -12,6 +12,10 @@
       }
     },
     {
+      "src": "^/rmm/?$",
+      "dest": "/rmm.html"
+    },
+    {
       "src": "/(documento|portal|display|tv|index)(?:\\.html)?$",
       "has": [
         {

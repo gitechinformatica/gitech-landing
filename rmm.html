@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Gitech RMM &amp; HUB 360 - Monitoramento Preventivo, EDR, Diagnóstico Forense e Relatórios MSP</title>
+
+    <meta name="description" content="Plataforma RMM completa para Assistências Técnicas e Empresas de TI (MSP): Segurança EDR (Defender Hardening, ClamAV, IPBan, Canário Anti-Ransomware, Loki YARA e KVRT), Diagnóstico Forense em 1 clique, Relatório Mensal Executivo White-Label, Radar de Oportunidades com Slots RAM e Backup em Nuvem.">
+    <meta name="keywords" content="gitech rmm, hub 360, software rmm brasil, edr assistencia tecnica, diagnostico forense pc, ipban rdp, relatorio mensal msp, monitoramento computadores, backup nuvem msp">
+    <meta name="author" content="Gitech Informática LTDA">
+    <link rel="canonical" href="https://www.gitecherp.com.br/rmm">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Gitech RMM & HUB 360",
+      "operatingSystem": "Windows, Web",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://www.gitecherp.com.br/rmm",
+      "description": "Plataforma RMM e Bancada Forense para assistências técnicas e prestadores de serviços de TI gerenciados (MSP) com EDR, auto-resposta KVRT, relatórios executivos White-Label e integração com o Gitech ERP."
+    }
+    </script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.gitecherp.com.br/rmm">
+    <meta property="og:title" content="Gitech RMM & HUB 360 — Segurança EDR, Diagnóstico Forense e Gestão MSP">
+    <meta property="og:description" content="Monitore servidores e estações 24/7, contenha invasões RDP e ransomwares automaticamente, envie relatórios executivos com sua marca e gere upgrades preventivos.">
+    <meta property="og:image" content="https://www.gitecherp.com.br/logogitech.png">
+
+    <link rel="icon" type="image/x-icon" href="./icone.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#020617">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .hero-glow {
+            background: radial-gradient(circle at 50% 15%, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.06) 50%, transparent 80%);
+        }
+        .card-glass {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .card-glass:hover {
+            border-color: rgba(14, 165, 233, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- HEADER FIXO -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="./rmm" class="flex flex-col items-start group shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <img src="./logogitech.png" alt="Gitech" class="h-8 sm:h-9 w-auto bg-slate-200/95 px-2.5 py-1 rounded-xl shadow-md group-hover:scale-105 transition-transform">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 text-slate-950 font-black text-sm sm:text-base tracking-wider uppercase shadow-lg shadow-sky-500/30">
+                        RMM
+                    </span>
+                </div>
+                <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-bold text-slate-400 mt-1 pl-0.5">HUB 360 • Segurança &amp; TI Gerenciada</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-slate-300">
+                <a href="#edr" class="px-3 py-2 rounded-xl hover:text-white hover:bg-slate-900/80 transition-all">Defesa EDR</a>
+                <a href="#forense" class="px-3 py-2 rounded-xl hover:text-white hover:bg-slate-900/80 transition-all">Diagnóstico Forense</a>
+                <a href="#relatorios" class="px-3 py-2 rounded-xl hover:text-white hover:bg-slate-900/80 transition-all">Relatórios &amp; Radar</a>
+                <a href="#automacao" class="px-3 py-2 rounded-xl hover:text-white hover:bg-slate-900/80 transition-all">Backup &amp; Plantão</a>
+                <a href="./" class="px-3 py-2 rounded-xl text-indigo-300 hover:text-white hover:bg-indigo-500/10 border border-indigo-500/20 transition-all">← Conhecer Gitech ERP</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="https://rmm.gitecherp.com.br" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-200 hover:text-white px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-500/50 transition-all">
+                    <i data-lucide="monitor" class="w-4 h-4 text-sky-400"></i>
+                    <span>Acessar Painel RMM</span>
+                </a>
+                <a href="https://wa.me/551832228288?text=Ol%C3%A1,%20quero%20conhecer%20o%20Gitech%20RMM%20%26%20HUB%20360" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white font-black text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-sky-600/25 transition-all">
+                    <span>Solicitar Demonstração</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden hero-glow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-sky-500/30 mb-8 shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-xs font-bold text-sky-200">Agente C# Silencioso • Bancada HUB 360 • Painel Multi-Tenant White-Label</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-[1.1] max-w-5xl mx-auto mb-6">
+                Transforme sua Assistência em um <br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">
+                    Centro de Operações MSP &amp; EDR.
+                </span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-slate-400 max-w-4xl mx-auto font-medium leading-relaxed mb-10">
+                Monitore servidores e computadores de clientes em tempo real com <strong>Defesa EDR multicamadas</strong>, <strong>Diagnóstico Forense remoto</strong>, <strong>Relatório Mensal Executivo com sua logo</strong> e <strong>Radar de Oportunidades</strong> que identifica upgrades de SSD e Memória RAM automaticamente.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto mb-16">
+                <a href="https://wa.me/551832228288?text=Ol%C3%A1,%20quero%20conhecer%20os%20planos%20do%20Gitech%20RMM%20%26%20HUB%20360" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white font-black text-base px-8 py-4 rounded-2xl shadow-xl shadow-sky-600/30 transition-all">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Solicitar Demonstração no WhatsApp</span>
+                </a>
+                <a href="https://rmm.gitecherp.com.br" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-base px-6 py-4 rounded-2xl border border-slate-700 transition-all">
+                    <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Acessar Painel RMM</span>
+                </a>
+            </div>
+
+            <!-- MOCKUP VISUAL DO PAINEL RMM -->
+            <div class="relative mx-auto max-w-5xl rounded-3xl p-2 bg-gradient-to-b from-sky-500/30 to-slate-900/90 shadow-2xl border border-slate-700/60">
+                <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner">
+                    <div class="h-10 bg-slate-900 border-b border-slate-800 flex items-center px-4 gap-2">
+                        <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                        <div class="mx-auto text-sm font-semibold font-mono text-slate-300 flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>rmm.gitecherp.com.br</span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-8 text-left bg-gradient-to-b from-slate-950 to-slate-900">
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                            <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl">
+                                <span class="text-[11px] font-black text-slate-400 uppercase">Estações &amp; Servidores</span>
+                                <div class="text-2xl font-black text-white mt-1">100% Online</div>
+                                <span class="text-xs text-emerald-400 font-bold mt-1 block">Telemetria contínua</span>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl">
+                                <span class="text-[11px] font-black text-slate-400 uppercase">Defesa EDR &amp; IPBan</span>
+                                <div class="text-2xl font-black text-sky-400 mt-1">Ativa 24/7</div>
+                                <span class="text-xs text-slate-400 font-bold mt-1 block">RDP + ClamAV + KVRT</span>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl">
+                                <span class="text-[11px] font-black text-slate-400 uppercase">Score de Saúde</span>
+                                <div class="text-2xl font-black text-emerald-400 mt-1">98%</div>
+                                <span class="text-xs text-emerald-500 font-bold mt-1 block">Relatório Mensal PDF/E-mail</span>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-xl">
+                                <span class="text-[11px] font-black text-slate-400 uppercase">Radar de Upgrades</span>
+                                <div class="text-2xl font-black text-amber-400 mt-1">SSD &amp; RAM</div>
+                                <span class="text-xs text-slate-400 font-bold mt-1 block">Slots livres detectados</span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                            <span class="text-slate-300 font-semibold">🛡️ Auto-Cura ativa • Canário Anti-Ransomware monitorado • Plantão Watchdog direto no WhatsApp e E-mail da sua equipe</span>
+                            <span class="text-emerald-400 font-black uppercase tracking-wider shrink-0">Operação Blindada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 BLOCOS DE RECURSOS COMPLETOS -->
+    <section id="edr" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-black text-sky-400 uppercase tracking-widest block mb-2">Arquitetura Completa de TI</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">Tudo o que uma operação MSP profissional precisa</h2>
+            <p class="text-slate-400 font-medium">Ferramentas forenses e de cibersegurança integradas em um único agente leve Windows, sem depender de 5 softwares diferentes.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 1. EDR & Auto-Resposta -->
+            <div class="card-glass p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">🛡️ Centro de Operações EDR</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Defesa ativa contra invasões e ransomwares com múltiplos motores trabalhando juntos e atualizados automaticamente.
+                    </p>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li>• <b>Hardening Defender</b> (regras ASR e bloqueio PUA) + NLA RDP</li>
+                        <li>• <b>ClamAV CLI</b> diário e sob demanda (ideal também p/ Server 2012)</li>
+                        <li>• <b>IPBan Firewall</b> bloqueando IPs insistentes de ataque RDP</li>
+                        <li>• <b>Canário Anti-Ransomware</b> + Auditoria <b>VirusTotal SHA-256</b></li>
+                        <li>• <b>Autoruns + Loki IOC/YARA</b> + Auto-Resposta <b>Kaspersky KVRT</b></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. Diagnóstico Forense & Bancada -->
+            <div id="forense" class="card-glass p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center mb-5">
+                        <i data-lucide="microscope" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">🔬 Diagnóstico Forense &amp; Bancada</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Gere laudos técnicos completos remotamente pelo RMM ou localmente na bancada com o <b>Gitech HUB 360</b>.
+                    </p>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li>• <b>Modo Cliente + Anexo Técnico Completo</b> em PDF A4</li>
+                        <li>• Saúde S.M.A.R.T., sensores térmicos, bateria e mapa do disco</li>
+                        <li>• Inventário de softwares (ordenável por data/nome) e tarefas agendadas</li>
+                        <li>• Gestão de processos, serviços Windows e remoção de impressoras</li>
+                        <li>• Salvamento direto na <b>OS do Gitech ERP</b> em 1 clique</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Relatório Mensal Executivo -->
+            <div id="relatorios" class="card-glass p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="file-bar-chart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">📊 Relatório Mensal Executivo</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Prove valor nos contratos mensais enviando um resumo limpo e fácil de ler mesmo para clientes com dezenas de PCs.
+                    </p>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li>• <b>Score Geral de Saúde (0–100%)</b> e KPIs do parque</li>
+                        <li>• Contagem de ataques barrados pelo IPBan e status de Backup</li>
+                        <li>• Tabela enxuta de <b>1 linha por máquina com semáforo 🟢/🟡/🔴</b></li>
+                        <li>• <b>100% White-Label:</b> logo, nome e envio pelo seu próprio WhatsApp / SMTP</li>
+                        <li>• Exportação em PDF A4 executivo, HTML ou resumo WhatsApp</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4. Radar de Oportunidades 2.0 -->
+            <div class="card-glass p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-5">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">💰 Radar de Oportunidades 2.0</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Transforme alertas de hardware antigo em orçamentos lucrativos antes do equipamento parar na mão do cliente.
+                    </p>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li>• Leitura automática de <b>Slots de RAM livres (`RamSlots`)</b> na placa-mãe</li>
+                        <li>• Detecção de <b>SSD com vida útil ≤ 25%</b> ou alerta S.M.A.R.T.</li>
+                        <li>• Filtro de Windows 10, Telas Azuis (BSOD) e máquinas sem blindagem</li>
+                        <li>• Botão de <b>Proposta Consolidada por Empresa</b> (1 PDF/E-mail/WhatsApp)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5. Plantão 24/7 Multi-Tenant -->
+            <div id="automacao" class="card-glass p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center mb-5">
+                        <i data-lucide="bell-ring" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">🚨 Plantão 24/7 Multi-Tenant</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Sua equipe técnica sabe primeiro — o Watchdog na nuvem alerta só a sua assistência, sem assustar o cliente final.
+                    </p>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li>• Alerta de <b>Servidor Offline &gt; 15 min</b> e quedas coletivas</li>
+                        <li>• Disparo imediato em detecção do <b>Canário Anti-Ransomware</b></li>
+                        <li>• Alertas de <b>Disco C: crítico</b> e falha de rotina de Backup</li>
+                        <li>• Cooldown anti-spam inteligente por máquina e disparo WhatsApp + E-mail</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 6. Backup BaaS, Patching & Web Shield -->
+            <div class="card-glass p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
+                        <i data-lucide="cloud-cog" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">☁️ Backup BaaS, Patching &amp; Web Shield</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Padronize e automatize a manutenção de dezenas de empresas selecionando grupos ou máquinas específicas.
+                    </p>
+                    <ul class="text-xs text-slate-300 space-y-2">
+                        <li>• Monitoramento de rotinas <b>Duplicati (Backup em Nuvem)</b></li>
+                        <li>• <b>Web Shield + DNS Anti-Malware</b> (Cloudflare/CleanBrowsing) seletivo</li>
+                        <li>• Windows Update e instalação/atualização silenciosa em lote</li>
+                        <li>• Trilha de Auditoria Técnica de 90 dias por técnico e ação</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECOSSISTEMA INTEGRADO COM O GITECH ERP -->
+    <section class="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-slate-900 via-indigo-950/50 to-slate-900 border border-indigo-500/30 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-3 py-1 rounded-full inline-block mb-4">
+                    Ecossistema Completo para Assistências &amp; MSPs
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mb-4">
+                    Use o RMM avulso ou conectado ao Gitech ERP
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    Enquanto o <b>Gitech RMM</b> protege os computadores dos seus clientes e aponta oportunidades de upgrade, o <b>Gitech ERP</b> cuida das Ordens de Serviço, faturamento mensal de contratos, emissão automática de <b>NFS-e Nacional / NF-e</b> e cobrança via <b>BolePix com baixa automática</b>.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://wa.me/551832228288?text=Ol%C3%A1,%20quero%20conhecer%20o%20Combo%20Gitech%20ERP%20%2B%20RMM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm px-6 py-3.5 rounded-xl transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Consultar Planos / Combo RMM + ERP</span>
+                    </a>
+                    <a href="./" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-sm px-5 py-3.5 rounded-xl border border-slate-700 transition-all">
+                        <span>Ver Recursos do Gitech ERP</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 w-full lg:w-auto shrink-0 text-xs font-bold">
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-center">
+                    <span class="text-2xl block mb-1">🖥️</span>
+                    <span class="text-white block">Agente RMM C#</span>
+                    <span class="text-slate-400 font-normal">Leve e silencioso</span>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-center">
+                    <span class="text-2xl block mb-1">🧰</span>
+                    <span class="text-white block">Bancada HUB 360</span>
+                    <span class="text-slate-400 font-normal">Diagnóstico + Pós-formatação</span>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-center">
+                    <span class="text-2xl block mb-1">📋</span>
+                    <span class="text-white block">OS no Gitech ERP</span>
+                    <span class="text-slate-400 font-normal">Laudo salvo em 1 clique</span>
+                </div>
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-center">
+                    <span class="text-2xl block mb-1">🔁</span>
+                    <span class="text-white block">Contratos &amp; NFS-e</span>
+                    <span class="text-slate-400 font-normal">Faturamento recorrente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-12 text-slate-500 text-xs mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="flex items-center gap-2">
+                    <img src="./logogitech.png" alt="Gitech" class="h-7 w-auto bg-slate-200/95 px-2 py-0.5 rounded-lg shadow-sm">
+                    <span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-black text-xs tracking-wider uppercase">RMM</span>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 mt-1">Gitech HUB 360 • Software &amp; Inteligência</span>
+            </div>
+
+            <p class="text-center md:text-left">
+                © 2026 Gitech Informática LTDA. Todos os direitos reservados. • Presidente Prudente/SP <br>
+                Monitoramento RMM, Segurança EDR e Diagnóstico Forense em nuvem AWS.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="./" class="hover:text-slate-300 transition-colors">Gitech ERP</a>
+                <a href="https://rmm.gitecherp.com.br" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:text-sky-300 transition-colors">Acessar Painel RMM</a>
+                <a href="https://app.gitecherp.com.br" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">Acessar Painel ERP</a>
+                <a href="https://wa.me/551832228288" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-bold hover:underline flex items-center gap-1">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>(18) 3222-8288</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
