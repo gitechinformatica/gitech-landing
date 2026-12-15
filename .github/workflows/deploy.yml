@@ -39,7 +39,6 @@ jobs:
           aws s3 sync ./ s3://gitechupdates/landing/ \
             --exclude ".git/*" \
             --exclude ".github/*" \
-            --exclude "vercel.json" \
             --exclude "*.md" \
             --cache-control "public, max-age=31536000"
 
