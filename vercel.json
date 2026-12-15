@@ -16,6 +16,10 @@
       "dest": "/rmm.html"
     },
     {
+      "src": "^/(?:remoto|r/[a-z0-9_-]+)/?$",
+      "dest": "/remoto.html"
+    },
+    {
       "src": "/(documento|portal|display|tv|index)(?:\\.html)?$",
       "has": [
         {

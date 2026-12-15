@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Suporte e Acesso Remoto Seguro</title>
+    <meta name="description" content="Baixe o aplicativo seguro de suporte e acesso remoto. Conexão criptografada de ponta a ponta sem instalação complexa.">
+    <link rel="icon" type="image/x-icon" href="/icone.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: radial-gradient(circle at top center, rgba(14, 165, 233, 0.14), transparent 55%), #020617;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col justify-between antialiased selection:bg-sky-500/30">
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-2xl">
+            <div id="cardPrincipal" class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-10 relative overflow-hidden">
+                <div id="faixaTopo" class="absolute inset-x-0 top-0 h-1.5 bg-sky-500"></div>
+
+                <!-- Estado Carregando -->
+                <div id="estadoLoading" class="py-12 flex flex-col items-center justify-center text-center gap-4">
+                    <div class="w-12 h-12 rounded-full border-4 border-slate-700 border-t-sky-400 animate-spin"></div>
+                    <p class="text-sm text-slate-400">Carregando portal de suporte remoto...</p>
+                </div>
+
+                <!-- Estado Erro / Não Encontrado -->
+                <div id="estadoErro" class="hidden py-10 text-center space-y-4">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-2xl">
+                        🔒
+                    </div>
+                    <h1 class="text-xl font-bold text-white">Portal indisponível</h1>
+                    <p id="msgErro" class="text-sm text-slate-400 max-w-md mx-auto"></p>
+                    <div class="pt-2">
+                        <a href="https://gitecherp.com.br/remoto" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition-colors">
+                            Ir para Gitech Remote padrão
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Estado Conteúdo Principal -->
+                <div id="estadoConteudo" class="hidden space-y-8">
+                    <div class="flex flex-col items-center text-center space-y-4">
+                        <div id="logoContainer" class="h-16 flex items-center justify-center">
+                            <img id="imgLogo" src="" alt="Logotipo" class="hidden max-h-14 max-w-[240px] object-contain">
+                            <div id="logoFallback" class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <span id="badgeEmpresa" class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-slate-800 text-slate-300 border border-slate-700"></span>
+                            <h1 id="tituloApp" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"></h1>
+                            <p id="fraseApoio" class="text-sm sm:text-base text-slate-300"></p>
+                        </div>
+                    </div>
+
+                    <!-- Ação de Download -->
+                    <div class="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-5 sm:p-6 text-center space-y-4">
+                        <a id="btnDownload" href="#" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-white font-bold text-base shadow-lg transition-transform active:scale-[0.99] hover:brightness-110">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            <span id="btnDownloadLabel">Baixar Aplicativo para Windows (.EXE)</span>
+                        </a>
+
+                        <div id="avisoPendente" class="hidden py-3 px-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
+                            O instalador base está finalizando a compilação automática na nuvem. Recarregue esta página em alguns minutos para baixar o aplicativo.
+                        </div>
+
+                        <p id="metaArquivo" class="text-xs text-slate-400">
+                            Windows 10 / 11 / Server • Conexão criptografada Ponta a Ponta (Ed25519 + X25519)
+                        </p>
+                    </div>
+
+                    <!-- Passo a Passo -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+                            <span class="inline-flex w-6 h-6 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center">1</span>
+                            <h2 class="text-sm font-semibold text-white">Baixe o arquivo</h2>
+                            <p class="text-xs text-slate-400 leading-relaxed">Clique no botão acima para baixar o aplicativo leve de suporte.</p>
+                        </div>
+                        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+                            <span class="inline-flex w-6 h-6 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center">2</span>
+                            <h2 class="text-sm font-semibold text-white">Execute na tela</h2>
+                            <p class="text-xs text-slate-400 leading-relaxed">Abra o arquivo baixado. Não exige configuração avançada.</p>
+                        </div>
+                        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+                            <span class="inline-flex w-6 h-6 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center">3</span>
+                            <h2 class="text-sm font-semibold text-white">Informe seu ID</h2>
+                            <p class="text-xs text-slate-400 leading-relaxed">Passe o número de ID e a senha temporária exibidos para o técnico.</p>
+                        </div>
+                    </div>
+
+                    <!-- Contatos da Empresa -->
+                    <div id="contatosBox" class="hidden pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-3">
+                        <a id="linkWhats" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-colors">
+                            <span>💬 Suporte:</span>
+                            <span id="txtTelefone"></span>
+                        </a>
+                        <a id="linkSite" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+                            <span>🌐</span>
+                            <span id="txtSite"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-5 px-4 text-center">
+        <a href="https://gitecherp.com.br" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-500 hover:text-slate-300 transition-colors">
+            Powered by Gitech RMM • gitecherp.com.br
+        </a>
+    </footer>
+
+    <script>
+        (function () {
+            const API_URL = 'https://gqpqezuljqhvuehpvspiw3vaqy0ofzfi.lambda-url.us-east-1.on.aws/';
+
+            function extrairTenantSlug() {
+                const path = (window.location.pathname || '/').replace(/\/+$/, '');
+                const m = path.match(/^\/r\/([a-z0-9_-]+)$/i);
+                if (m && m[1]) return m[1].toLowerCase();
+                const params = new URLSearchParams(window.location.search || '');
+                const q = (params.get('t') || params.get('tenant') || '').trim().toLowerCase();
+                if (q && /^[a-z0-9_-]+$/.test(q)) return q;
+                return 'gitech_master';
+            }
+
+            function urlSegura(raw) {
+                const s = String(raw || '').trim();
+                if (/^https:\/\//i.test(s) || /^http:\/\//i.test(s)) return s;
+                return '';
+            }
+
+            function corSegura(raw) {
+                const s = String(raw || '').trim();
+                return /^#[0-9a-fA-F]{6}$/.test(s) ? s : '#0284c7';
+            }
+
+            function mostrarErro(msg) {
+                document.getElementById('estadoLoading').classList.add('hidden');
+                document.getElementById('estadoConteudo').classList.add('hidden');
+                document.getElementById('msgErro').textContent = msg || 'Link inválido ou empresa inativa.';
+                document.getElementById('estadoErro').classList.remove('hidden');
+            }
+
+            async function carregar() {
+                const slug = extrairTenantSlug();
+                try {
+                    const resp = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ acao: 'obter_pagina_publica_remoto', tenant_id: slug })
+                    });
+                    const data = await resp.json().catch(() => ({}));
+                    if (!resp.ok || !data || !data.sucesso) {
+                        mostrarErro((data && data.erro) ? data.erro : 'Não foi possível localizar esta página de suporte remoto.');
+                        return;
+                    }
+
+                    const cor = corSegura(data.cor_primaria);
+                    const nomeApp = String(data.nome_app || 'Gitech Remote').trim();
+                    const nomeEmpresa = String(data.nome_empresa || nomeApp).trim();
+                    const frase = String(data.frase_apoio || 'Suporte e Acesso Remoto Seguro').trim();
+                    const logoUrl = urlSegura(data.logo_url);
+                    const downloadUrl = urlSegura(data.download_url);
+                    const siteUrl = urlSegura(data.site);
+                    const telefone = String(data.telefone || '').trim();
+                    const arquivo = String(data.nome_arquivo || 'Gitech-Remote.exe').trim();
+
+                    document.title = `${nomeApp} — Suporte Remoto`;
+                    document.getElementById('faixaTopo').style.backgroundColor = cor;
+                    document.getElementById('badgeEmpresa').textContent = nomeEmpresa;
+                    document.getElementById('tituloApp').textContent = nomeApp;
+                    document.getElementById('fraseApoio').textContent = frase;
+
+                    if (logoUrl) {
+                        const img = document.getElementById('imgLogo');
+                        img.alt = nomeEmpresa;
+                        img.onload = function () {
+                            img.classList.remove('hidden');
+                            document.getElementById('logoFallback').classList.add('hidden');
+                        };
+                        img.src = logoUrl;
+                    }
+
+                    const btn = document.getElementById('btnDownload');
+                    const avisoPendente = document.getElementById('avisoPendente');
+                    if (data.base_pronta && downloadUrl) {
+                        btn.href = downloadUrl;
+                        btn.style.backgroundColor = cor;
+                        btn.setAttribute('download', arquivo);
+                        document.getElementById('btnDownloadLabel').textContent = `Baixar ${arquivo} (Windows)`;
+                        btn.classList.remove('hidden');
+                        avisoPendente.classList.add('hidden');
+                    } else {
+                        btn.classList.add('hidden');
+                        avisoPendente.classList.remove('hidden');
+                    }
+
+                    let temContato = false;
+                    if (telefone) {
+                        const digits = telefone.replace(/\D/g, '');
+                        const linkWa = document.getElementById('linkWhats');
+                        const waNum = (digits.length === 10 || digits.length === 11) ? `55${digits}` : digits;
+                        if (waNum.length >= 10) {
+                            linkWa.href = `https://wa.me/${waNum}`;
+                            document.getElementById('txtTelefone').textContent = telefone;
+                            linkWa.classList.remove('hidden');
+                            temContato = true;
+                        }
+                    }
+                    if (siteUrl) {
+                        const linkSite = document.getElementById('linkSite');
+                        linkSite.href = siteUrl;
+                        document.getElementById('txtSite').textContent = siteUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+                        linkSite.classList.remove('hidden');
+                        temContato = true;
+                    }
+                    if (temContato) {
+                        document.getElementById('contatosBox').classList.remove('hidden');
+                    }
+
+                    document.getElementById('estadoLoading').classList.add('hidden');
+                    document.getElementById('estadoConteudo').classList.remove('hidden');
+                } catch (err) {
+                    mostrarErro('Falha de comunicação ao consultar o servidor de suporte.');
+                }
+            }
+
+            carregar();
+        })();
+    </script>
+</body>
+</html>
