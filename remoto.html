@@ -57,6 +57,9 @@
                         </div>
 
                         <div class="space-y-1.5">
+                            <div id="badgeModoTecnico" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold tracking-wide mb-1">
+                                🛠️ MODO TÉCNICO • INSTALAÇÃO FIXA NO COMPUTADOR
+                            </div>
                             <h1 id="tituloApp" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"></h1>
                             <p id="fraseApoio" class="text-sm sm:text-base text-slate-300"></p>
                         </div>
@@ -84,18 +87,18 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
                         <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                             <span class="inline-flex w-6 h-6 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center">1</span>
-                            <h2 class="text-sm font-semibold text-white">Baixe o arquivo</h2>
-                            <p class="text-xs text-slate-400 leading-relaxed">Clique no botão acima para baixar o aplicativo leve de suporte.</p>
+                            <h2 id="step1Title" class="text-sm font-semibold text-white">Baixe o arquivo</h2>
+                            <p id="step1Desc" class="text-xs text-slate-400 leading-relaxed">Clique no botão acima para baixar o aplicativo leve de suporte.</p>
                         </div>
                         <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                             <span class="inline-flex w-6 h-6 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center">2</span>
-                            <h2 class="text-sm font-semibold text-white">Execute na tela</h2>
-                            <p class="text-xs text-slate-400 leading-relaxed">Abra o arquivo baixado. Não exige configuração avançada.</p>
+                            <h2 id="step2Title" class="text-sm font-semibold text-white">Execute na tela</h2>
+                            <p id="step2Desc" class="text-xs text-slate-400 leading-relaxed">Abra o arquivo baixado. Não exige configuração avançada.</p>
                         </div>
                         <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                             <span class="inline-flex w-6 h-6 rounded-full bg-slate-700 text-white text-xs font-bold items-center justify-center">3</span>
-                            <h2 class="text-sm font-semibold text-white">Informe seu ID</h2>
-                            <p class="text-xs text-slate-400 leading-relaxed">Passe o número de ID para o técnico e clique em Aceitar (ou informe a senha).</p>
+                            <h2 id="step3Title" class="text-sm font-semibold text-white">Informe seu ID</h2>
+                            <p id="step3Desc" class="text-xs text-slate-400 leading-relaxed">Passe o número de ID para o técnico e clique em Aceitar (ou informe a senha).</p>
                         </div>
                     </div>
 
@@ -125,9 +128,16 @@
         (function () {
             const API_URL = 'https://gqpqezuljqhvuehpvspiw3vaqy0ofzfi.lambda-url.us-east-1.on.aws/';
 
+            function ehModoInstalacao() {
+                const path = (window.location.pathname || '/').replace(/\/+$/, '');
+                if (/\/remoto(?:instalacao|-instalacao)$/i.test(path) || /\/r\/[a-z0-9_-]+\/instalacao$/i.test(path)) return true;
+                const params = new URLSearchParams(window.location.search || '');
+                return params.get('modo') === 'instalacao' || params.get('install') === '1';
+            }
+
             function extrairTenantSlug() {
                 const path = (window.location.pathname || '/').replace(/\/+$/, '');
-                const m = path.match(/^\/r\/([a-z0-9_-]+)$/i);
+                const m = path.match(/^\/r\/([a-z0-9_-]+)(?:\/instalacao)?$/i);
                 if (m && m[1]) return m[1].toLowerCase();
                 const params = new URLSearchParams(window.location.search || '');
                 const q = (params.get('t') || params.get('tenant') || '').trim().toLowerCase();
@@ -177,11 +187,25 @@
                     const telefone = String(data.telefone || '').trim();
                     const arquivo = String(data.nome_arquivo || 'Gitech-Remote.exe').trim();
 
-                    document.title = `${nomeApp} — Suporte Remoto`;
+                    const modoInstalacao = ehModoInstalacao();
+                    document.title = modoInstalacao
+                        ? `${nomeApp} — Instalação Fixa (Técnico)`
+                        : `${nomeApp} — Suporte Remoto`;
                     document.getElementById('faixaTopo').style.backgroundColor = cor;
                     const tituloEl = document.getElementById('tituloApp');
                     tituloEl.textContent = nomeApp;
-                    document.getElementById('fraseApoio').textContent = frase;
+                    document.getElementById('fraseApoio').textContent = modoInstalacao
+                        ? 'Instalação fixa para técnicos: bandeja do relógio, Menu Iniciar, Desktop e Serviço Windows'
+                        : frase;
+                    if (modoInstalacao) {
+                        document.getElementById('badgeModoTecnico').classList.remove('hidden');
+                        document.getElementById('step1Title').textContent = 'Baixe e abra o aplicativo';
+                        document.getElementById('step1Desc').textContent = 'Clique no botão acima e abra o arquivo baixado (mesmo executável oficial com auto-update integrado).';
+                        document.getElementById('step2Title').textContent = 'Faça login na conta RMM';
+                        document.getElementById('step2Desc').textContent = 'Clique em "Entrar" na faixa superior do aplicativo e acesse com seu e-mail e senha de técnico.';
+                        document.getElementById('step3Title').textContent = 'Clique em "Instalar neste PC"';
+                        document.getElementById('step3Desc').textContent = 'Ao logar, clique no botão "Instalar neste PC" no topo para fixar ao lado do relógio, Menu Iniciar, Desktop e Serviço Windows.';
+                    }
 
                     if (logoUrl) {
                         const img = document.getElementById('imgLogo');
@@ -209,7 +233,9 @@
                         btn.href = downloadUrl;
                         btn.style.backgroundColor = cor;
                         btn.setAttribute('download', arquivo);
-                        document.getElementById('btnDownloadLabel').textContent = 'Baixar Suporte Remoto (Windows)';
+                        document.getElementById('btnDownloadLabel').textContent = modoInstalacao
+                            ? 'Baixar Gitech Remote para Instalação (Windows)'
+                            : 'Baixar Suporte Remoto (Windows)';
                         btn.classList.remove('hidden');
                         avisoPendente.classList.add('hidden');
                     } else {
