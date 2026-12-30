@@ -36,9 +36,12 @@
                     <!-- 1. Gitech Remote -->
                     <div class="bg-slate-950/75 border border-slate-800/90 hover:border-sky-500/50 rounded-2xl p-5 flex flex-col justify-between transition-colors">
                         <div class="space-y-3">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <span class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-xl">🖥️</span>
-                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">Avulso / Fixo</span>
+                                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                                    <span id="ver-remoto" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-sky-200 border border-sky-500/30">v1.5.5+83</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">Avulso / Fixo</span>
+                                </div>
                             </div>
                             <div>
                                 <h2 class="text-lg font-bold text-white">Gitech Remote</h2>
@@ -64,9 +67,12 @@
                     <!-- 2. GitechHUB 360 Bancada -->
                     <div class="bg-slate-950/75 border border-slate-800/90 hover:border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between transition-colors">
                         <div class="space-y-3">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <span class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl">🧰</span>
-                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Bancada</span>
+                                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                                    <span id="ver-bancada" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-200 border border-emerald-500/30">v5.0.47</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Bancada</span>
+                                </div>
                             </div>
                             <div>
                                 <h2 class="text-lg font-bold text-white">GitechHUB 360 Bancada</h2>
@@ -91,9 +97,12 @@
                     <!-- 3. GitechHUB 360 Agent (Instalador) -->
                     <div class="bg-slate-950/75 border border-slate-800/90 hover:border-indigo-500/50 rounded-2xl p-5 flex flex-col justify-between transition-colors">
                         <div class="space-y-3">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <span class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-xl">🛡️</span>
-                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Agente RMM</span>
+                                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                                    <span id="ver-agente" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-indigo-200 border border-indigo-500/30">v301226-0911</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Agente RMM</span>
+                                </div>
                             </div>
                             <div>
                                 <h2 class="text-lg font-bold text-white">GitechHUB 360 Agent</h2>
@@ -184,6 +193,27 @@
                 window.prompt('Copie o link abaixo:', url);
             }
         }
+
+        // 🔄 Atualiza automaticamente os números de versão a partir dos arquivos oficiais no CDN
+        (function carregarVersoesAoVivo() {
+            var ts = '?t=' + Date.now();
+            var fontes = [
+                { id: 'ver-remoto', url: 'https://cdn.gitecherp.com.br/remoto/versao_remoto.txt' + ts },
+                { id: 'ver-bancada', url: 'https://cdn.gitecherp.com.br/versao.txt' + ts },
+                { id: 'ver-agente', url: 'https://cdn.gitecherp.com.br/versao_agente.txt' + ts }
+            ];
+            fontes.forEach(function (f) {
+                fetch(f.url, { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.text() : ''; })
+                    .then(function (txt) {
+                        var linha = String(txt || '').trim().split(/\r?\n/)[0].trim();
+                        if (!linha) return;
+                        var el = document.getElementById(f.id);
+                        if (el) el.textContent = (linha.charAt(0).toLowerCase() === 'v' ? linha : 'v' + linha);
+                    })
+                    .catch(function () {});
+            });
+        })();
     </script>
 </body>
 </html>
