@@ -328,6 +328,7 @@
                     </div>
                 </div>
 
+                <a href="#sistema-na-pratica" class="px-3.5 py-2 rounded-xl text-emerald-300 hover:text-white hover:bg-emerald-500/10 border border-emerald-500/20 transition-all">Ver por Dentro</a>
                 <a href="./rmm" class="px-3.5 py-2 rounded-xl text-sky-300 hover:text-white hover:bg-sky-500/10 border border-sky-500/20 transition-all flex items-center gap-1.5"><span>🖥️ Gitech RMM</span><span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">TI &amp; MSP</span></a>
                 <a href="#precos" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-slate-900/80 transition-all">Planos</a>
                 <a href="#faq" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-slate-900/80 transition-all">Dúvidas</a>
@@ -488,6 +489,146 @@
             </div>
         </div>
     </section>
+
+    <!-- TOUR INTERATIVO: VEJA O GITECH ERP POR DENTRO NA PRÁTICA -->
+    <section id="sistema-na-pratica" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-flex items-center gap-2 text-xs font-black text-emerald-400 uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-1.5 rounded-full mb-4">
+                🖥️ Tour Interativo • Sem Enrolação
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+                Veja o Gitech ERP por dentro na prática
+            </h2>
+            <p class="text-slate-400 font-medium text-base sm:text-lg">
+                Clique nas abas abaixo para ver as telas reais do sistema funcionando e entender como cada recurso economiza tempo no seu dia a dia.
+            </p>
+        </div>
+
+        <!-- ABAS INTERATIVAS (8 TELAS) -->
+        <div id="erp-tour-tabs" class="flex lg:grid lg:grid-cols-4 gap-2.5 overflow-x-auto pb-2 mb-8">
+            <button type="button" data-erp-tab="0" onclick="window.trocarAbaTourERP(0)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-indigo-600/20 border-indigo-500 text-white shadow-lg">
+                <span class="text-sm font-black block">📋 Ordens de Serviço</span>
+                <span class="text-[11px] text-indigo-200 block">Balcão, prazos e WhatsApp</span>
+            </button>
+            <button type="button" data-erp-tab="1" onclick="window.trocarAbaTourERP(1)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white">
+                <span class="text-sm font-black block">📱 Orçamento 3 Opções</span>
+                <span class="text-[11px] text-slate-400 block">Aprovação e assinatura na tela</span>
+            </button>
+            <button type="button" data-erp-tab="2" onclick="window.trocarAbaTourERP(2)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white">
+                <span class="text-sm font-black block">🛒 Frente de Caixa (PDV)</span>
+                <span class="text-[11px] text-slate-400 block">Rápido e vende sem internet</span>
+            </button>
+            <button type="button" data-erp-tab="3" onclick="window.trocarAbaTourERP(3)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white">
+                <span class="text-sm font-black block">📦 Estoque &amp; Compras</span>
+                <span class="text-[11px] text-slate-400 block">Entrada XML e reposição</span>
+            </button>
+            <button type="button" data-erp-tab="4" onclick="window.trocarAbaTourERP(4)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white">
+                <span class="text-sm font-black block">💰 Financeiro &amp; Pix</span>
+                <span class="text-[11px] text-slate-400 block">Baixa automática multibanco</span>
+            </button>
+            <button type="button" data-erp-tab="5" onclick="window.trocarAbaTourERP(5)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white">
+                <span class="text-sm font-black block">🧾 Emissor Fiscal</span>
+                <span class="text-[11px] text-slate-400 block">NF-e, NFC-e e NFS-e em 1 clique</span>
+            </button>
+            <button type="button" data-erp-tab="6" onclick="window.trocarAbaTourERP(6)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white">
+                <span class="text-sm font-black block">🛍️ Shopee &amp; Mercado Livre</span>
+                <span class="text-[11px] text-slate-400 block">Estoque e pedidos unificados</span>
+            </button>
+            <button type="button" data-erp-tab="7" onclick="window.trocarAbaTourERP(7)" class="erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white">
+                <span class="text-sm font-black block">📊 Lucro Real</span>
+                <span class="text-[11px] text-slate-400 block">Quanto sobrou limpo no mês</span>
+            </button>
+        </div>
+
+        <!-- PAINEL ATIVO (PRINT + EXPLICAÇÃO) -->
+        <div class="card-glass rounded-3xl p-4 sm:p-6 lg:p-8 border border-slate-700/70 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                <!-- COLUNA DA IMAGEM (7/12) -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/80 shadow-2xl">
+                        <div class="h-10 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <span id="erp-tour-badge" class="text-[11px] font-bold text-slate-300 truncate">app.gitecherp.com.br • Ordens de Serviço</span>
+                            <button type="button" onclick="window.abrirLightboxERP()" class="text-[11px] font-black text-emerald-300 hover:text-white bg-emerald-500/15 hover:bg-emerald-600/30 border border-emerald-500/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer shrink-0">
+                                🔍 Ampliar Tela
+                            </button>
+                        </div>
+                        <button type="button" onclick="window.abrirLightboxERP()" class="block w-full text-left cursor-zoom-in group relative">
+                            <img id="erp-tour-img" src="./prints/erp-01-os.webp" alt="Tela de Ordens de Serviço do Gitech ERP" loading="lazy" class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.01]">
+                            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/85 border border-slate-600 text-[11px] font-bold text-white opacity-90 group-hover:opacity-100">Clique para ampliar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- COLUNA EXPLICATIVA (5/12) -->
+                <div class="lg:col-span-5 flex flex-col gap-4 text-left">
+                    <div>
+                        <span id="erp-tour-step" class="text-[11px] font-black uppercase tracking-wider text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-2.5 py-1 rounded-full inline-block mb-3">
+                            Tela 1 de 8 • Balcão &amp; Bancada
+                        </span>
+                        <h3 id="erp-tour-title" class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                            Painel de Ordens de Serviço (OS)
+                        </h3>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="text-xs font-black uppercase tracking-wider text-emerald-400">O que faz</div>
+                        <p id="erp-tour-what" class="text-sm text-slate-200 leading-relaxed font-medium">
+                            Reúne todos os consertos da loja em uma tela organizada por cores e prazos, com busca rápida por nome, aparelho, número de série ou telefone.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2">
+                        <div class="text-xs font-black uppercase tracking-wider text-sky-400">Como ajuda no dia a dia</div>
+                        <p id="erp-tour-why" class="text-sm text-slate-300 leading-relaxed">
+                            Sua equipe para de perder aparelho na bancada e o cliente é avisado no WhatsApp em 1 clique assim que o serviço fica pronto.
+                        </p>
+                    </div>
+
+                    <ul id="erp-tour-bullets" class="space-y-2 text-sm text-slate-200 font-semibold">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Status por cores e alerta de prazo</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Fotos da entrada para evitar reclamação</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Botão direto para cobrar no Pix e emitir NFS-e</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> Etiqueta QR Code com histórico do aparelho</li>
+                    </ul>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="https://app.gitecherp.com.br/?cadastro=1&plano=pro" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-black text-sm px-5 py-3 rounded-xl shadow-lg transition-all">
+                            <span>Testar 30 Dias Grátis</span>
+                            <span>→</span>
+                        </a>
+                        <button type="button" onclick="window.navegarTourERP(1)" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-700 cursor-pointer transition-colors">
+                            <span>Próxima tela →</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL LIGHTBOX (ZOOM TELA CHEIA) ERP -->
+    <div id="erp-lightbox" onclick="if(event.target===this) window.fecharLightboxERP()" class="hidden fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center">
+        <div class="max-w-7xl w-full flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3 text-white">
+                <div>
+                    <strong id="erp-lb-title" class="text-base sm:text-lg font-black block">Painel de Ordens de Serviço</strong>
+                    <span class="text-xs text-slate-400">Imagem demonstrativa com dados fictícios • Pressione ESC para fechar</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.navegarTourERP(-1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold cursor-pointer">← Anterior</button>
+                    <button type="button" onclick="window.navegarTourERP(1)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold cursor-pointer">Próxima →</button>
+                    <button type="button" onclick="window.fecharLightboxERP()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-black cursor-pointer">✕ Fechar</button>
+                </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-950 max-h-[82vh] flex items-center justify-center">
+                <img id="erp-lb-img" src="./prints/erp-01-os.webp" alt="Visualização ampliada do Gitech ERP" class="w-full h-auto max-h-[82vh] object-contain">
+            </div>
+        </div>
+    </div>
 
     <!-- OS GRANDES PILARES / RECURSOS -->
     <section id="recursos" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -915,6 +1056,41 @@
                     <strong class="text-white">Como funciona para o lojista?</strong> É 100% independente! Você utiliza sua própria conta no banco ou transportadora de preferência (<strong>Banco Inter PJ, Sicredi, InfinitePay, Mercado Pago ou Melhor Envio</strong>), cadastra suas credenciais em <span class="text-indigo-400 font-semibold">Configurações da Loja</span> e tudo já funciona automaticamente. Sem taxas extras da nossa parte e sem intermediários segurando seus recebíveis!
                 </div>
             </div></div>
+    </section>
+
+    <!-- FLUXO COMPLETO NA PRÁTICA (DO BALCÃO À NOTA FISCAL) -->
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-black text-indigo-400 uppercase tracking-widest block mb-2">Do Início ao Fim em Um Único Sistema</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Como funciona na prática no dia a dia da sua loja</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="card-glass p-5 rounded-2xl relative">
+                <span class="inline-flex w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 font-black text-sm items-center justify-center border border-indigo-500/40 mb-3">1</span>
+                <h3 class="text-base font-black text-white mb-1">Entrada ou Venda</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Registre a venda no caixa ou abra a OS com fotos do aparelho e etiqueta QR em poucos segundos.</p>
+            </div>
+            <div class="card-glass p-5 rounded-2xl relative">
+                <span class="inline-flex w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-300 font-black text-sm items-center justify-center border border-emerald-500/40 mb-3">2</span>
+                <h3 class="text-base font-black text-white mb-1">Orçamento 3 Opções</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Mostre até 3 opções de preço (básico ao completo) para o cliente escolher no WhatsApp.</p>
+            </div>
+            <div class="card-glass p-5 rounded-2xl relative">
+                <span class="inline-flex w-8 h-8 rounded-full bg-sky-500/20 text-sky-300 font-black text-sm items-center justify-center border border-sky-500/40 mb-3">3</span>
+                <h3 class="text-base font-black text-white mb-1">Assinatura na Tela</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">O cliente aprova o valor e assina o termo de garantia na tela do celular ou tablet — zero papel.</p>
+            </div>
+            <div class="card-glass p-5 rounded-2xl relative">
+                <span class="inline-flex w-8 h-8 rounded-full bg-amber-500/20 text-amber-300 font-black text-sm items-center justify-center border border-amber-500/40 mb-3">4</span>
+                <h3 class="text-base font-black text-white mb-1">Pix Baixado Sozinho</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Envie o Pix, boleto ou link de cartão: assim que o cliente paga, o caixa é atualizado na hora.</p>
+            </div>
+            <div class="card-glass p-5 rounded-2xl relative">
+                <span class="inline-flex w-8 h-8 rounded-full bg-purple-500/20 text-purple-300 font-black text-sm items-center justify-center border border-purple-500/40 mb-3">5</span>
+                <h3 class="text-base font-black text-white mb-1">Nota &amp; Pós-Venda</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Emita NF-e, NFC-e ou NFS-e em 1 clique, dê cashback fidelidade e acompanhe seu lucro real.</p>
+            </div>
+        </div>
     </section>
 
     <!-- SEÇÃO COMPARATIVA: SISTEMAS ANTIGOS VS GITECH ERP -->
@@ -1463,6 +1639,194 @@
 
     <!-- Ativação dos Ícones Lucide & Sincronizador Dinâmico de Preços/Promoções com o Painel Supremo -->
     <script>
+        // ===== TOUR INTERATIVO & LIGHTBOX DO GITECH ERP =====
+        window._erpTourIndex = 0;
+        window._erpTourSlides = [
+            {
+                step: 'Tela 1 de 8 • Balcão & Bancada',
+                badge: 'app.gitecherp.com.br • Ordens de Serviço',
+                title: 'Painel de Ordens de Serviço (OS)',
+                img: './prints/erp-01-os.webp',
+                alt: 'Tela de Ordens de Serviço do Gitech ERP',
+                what: 'Reúne todos os consertos da loja em uma tela organizada por cores e prazos, com busca rápida por nome, aparelho, número de série ou telefone.',
+                why: 'Sua equipe para de perder aparelho na bancada e o cliente é avisado no WhatsApp em 1 clique assim que o serviço fica pronto.',
+                bullets: [
+                    'Status por cores e alerta visual de prazo',
+                    'Fotos da entrada para evitar reclamações',
+                    'Botão direto para cobrar no Pix e emitir NFS-e',
+                    'Etiqueta QR Code com histórico do aparelho'
+                ]
+            },
+            {
+                step: 'Tela 2 de 8 • Mais Aprovação',
+                badge: 'app.gitecherp.com.br • Orçamento 3 Opções + Celular',
+                title: 'Orçamento com até 3 Opções & Assinatura na Tela',
+                img: './prints/erp-02-orcamento-3opcoes.webp',
+                alt: 'Tela de Orçamento com 3 opções e assinatura no celular',
+                what: 'Permite enviar até 3 alternativas de preço no mesmo orçamento (básico, recomendado e completo), junto com o link para o cliente ver fotos e assinar no celular.',
+                why: 'Aumenta o valor médio de cada conserto e elimina pilhas de papel com assinatura registrada com data e hora.',
+                bullets: [
+                    'Cliente escolhe e aprova a opção preferida pelo celular',
+                    'Não exige senha nem baixar aplicativo',
+                    'Assinatura digital no tablet ou smartphone',
+                    'Laudo técnico e fotos ficam anexados à OS'
+                ]
+            },
+            {
+                step: 'Tela 3 de 8 • Atendimento Rápido',
+                badge: 'app.gitecherp.com.br • Frente de Caixa (PDV)',
+                title: 'Frente de Caixa (PDV Rápido)',
+                img: './prints/erp-03-pdv.webp',
+                alt: 'Tela de Frente de Caixa PDV do Gitech ERP',
+                what: 'Tela pensada para fechar vendas no balcão em segundos usando leitor de código de barras, atalhos no teclado e divisão de pagamento na mesma venda.',
+                why: 'Mesmo se a internet cair, sua loja continua vendendo normalmente e sincroniza tudo quando o sinal voltar.',
+                bullets: [
+                    'Combine Pix + Cartão + Dinheiro + Crediário na mesma venda',
+                    'Abate cashback de fidelidade automaticamente',
+                    'Impressão rápida em bobina térmica 58mm ou 80mm',
+                    'Emissão de cupom fiscal NFC-e em 1 clique'
+                ]
+            },
+            {
+                step: 'Tela 4 de 8 • Zero Falta de Peça',
+                badge: 'app.gitecherp.com.br • Estoque & Compras',
+                title: 'Estoque, Grade & Compras Inteligentes',
+                img: './prints/erp-04-estoque-compras.webp',
+                alt: 'Tela de Estoque e Sugestão Automática de Compras do Gitech ERP',
+                what: 'Controla todos os seus produtos por prateleira, código de barras e grade (cor, tamanho, voltagem), dando entrada nas compras importando o arquivo XML do fornecedor.',
+                why: 'Avisa antes de faltar o que mais vende e mostra o que está parado na prateleira para você transformar estoque em dinheiro.',
+                bullets: [
+                    'Entrada automática via XML sem digitar produto por produto',
+                    'Sugestão de compra baseada no giro real e nas OSs',
+                    'Alerta de estoque baixo e produtos parados (+90 dias)',
+                    'Impressão de etiquetas de código de barras e gôndola'
+                ]
+            },
+            {
+                step: 'Tela 5 de 8 • Zero Inadimplência',
+                badge: 'app.gitecherp.com.br • Financeiro & Pix',
+                title: 'Financeiro, Pix & Baixa Automática',
+                img: './prints/erp-05-financeiro-pix.webp',
+                alt: 'Tela de Financeiro e Baixa Automática do Gitech ERP',
+                what: 'Organiza contas a pagar, receber, crediário e cobranças mensais com envio de boleto, Pix ou link de cartão pelo WhatsApp.',
+                why: 'O dinheiro cai direto na sua conta e o sistema dá baixa sozinho — chega de perder tempo conferindo extrato bancário na mão.',
+                bullets: [
+                    'Integrado ao Banco Inter, Sicredi, InfinitePay e Mercado Pago',
+                    'Sem intermediário segurando o seu dinheiro',
+                    'Aviso automático antes e depois do vencimento',
+                    'Fechamento de caixa cego para proteger contra perdas'
+                ]
+            },
+            {
+                step: 'Tela 6 de 8 • Sem Complicação',
+                badge: 'app.gitecherp.com.br • Emissor Fiscal',
+                title: 'Emissor Fiscal (NF-e, NFC-e e NFS-e)',
+                img: './prints/erp-06-fiscal.webp',
+                alt: 'Tela do Emissor Fiscal do Gitech ERP',
+                what: 'Centraliza notas de produtos (NF-e), cupom de balcão (NFC-e) e nota de serviços nacional (NFS-e) usando seu próprio Certificado Digital A1 em nuvem.',
+                why: 'Você emite direto de dentro da venda ou da ordem de serviço, sem redigitar nada, e envia o PDF e XML pronto para o cliente e para o contador.',
+                bullets: [
+                    'Suporte a Simples Nacional, MEI e Regime Normal',
+                    'Certificado A1 armazenado com segurança e aviso de validade',
+                    'Pacote mensal de XMLs para o contador em 1 clique',
+                    'Envio automático da nota pelo WhatsApp ou e-mail'
+                ]
+            },
+            {
+                step: 'Tela 7 de 8 • Venda Mais Online',
+                badge: 'app.gitecherp.com.br • Shopee & Mercado Livre',
+                title: 'Shopee & Mercado Livre Integrados',
+                img: './prints/erp-07-marketplaces.webp',
+                alt: 'Tela de integração Shopee e Mercado Livre do Gitech ERP',
+                what: 'Conecta suas lojas online ao mesmo estoque da loja física: quando vende no balcão, atualiza na internet; quando vende na internet, o pedido cai pronto no ERP.',
+                why: 'Evita vender um produto que já acabou na loja e acelera a emissão da nota fiscal e impressão das etiquetas de envio.',
+                bullets: [
+                    'Estoque unificado entre loja física, Shopee e Mercado Livre',
+                    'Simulação de taxas para nunca vender no prejuízo',
+                    'Dados do comprador já chegam prontos para a NF-e',
+                    'Acompanhamento de pedidos prontos para despacho'
+                ]
+            },
+            {
+                step: 'Tela 8 de 8 • Visão de Dono',
+                badge: 'app.gitecherp.com.br • Lucro Real',
+                title: 'Painel de Lucro Real (Relatórios)',
+                img: './prints/erp-08-lucro-real.webp',
+                alt: 'Tela de Painel de Lucro Real do Gitech ERP',
+                what: 'Mostra de forma simples o faturamento do mês, quanto custaram as mercadorias, as despesas pagas e exatamente quanto sobrou limpo no bolso.',
+                why: 'Ajuda você a tomar decisões com números reais: saber qual setor dá mais lucro, quanto cada vendedor vendeu e qual é a comissão exata.',
+                bullets: [
+                    'Separa lucro de serviços (OS) do lucro de produtos',
+                    'Gráfico comparativo de evolução dos últimos 6 meses',
+                    'Cálculo automático de comissões da equipe',
+                    'Exportação rápida em PDF para acompanhamento'
+                ]
+            }
+        ];
+
+        window.trocarAbaTourERP = function(idx) {
+            const slides = window._erpTourSlides;
+            const total = slides.length;
+            const i = ((idx % total) + total) % total;
+            window._erpTourIndex = i;
+            const s = slides[i];
+
+            document.getElementById('erp-tour-step').textContent = s.step;
+            document.getElementById('erp-tour-badge').textContent = s.badge;
+            document.getElementById('erp-tour-title').textContent = s.title;
+            document.getElementById('erp-tour-what').textContent = s.what;
+            document.getElementById('erp-tour-why').textContent = s.why;
+
+            const img = document.getElementById('erp-tour-img');
+            if (img) { img.src = s.img; img.alt = s.alt; }
+
+            const lbImg = document.getElementById('erp-lb-img');
+            const lbTitle = document.getElementById('erp-lb-title');
+            if (lbImg) { lbImg.src = s.img; lbImg.alt = s.alt; }
+            if (lbTitle) { lbTitle.textContent = s.title; }
+
+            const ul = document.getElementById('erp-tour-bullets');
+            if (ul) {
+                ul.innerHTML = s.bullets.map(b =>
+                    '<li class="flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span> ' + b + '</li>'
+                ).join('');
+            }
+
+            document.querySelectorAll('.erp-tour-tab').forEach((btn, bIdx) => {
+                if (bIdx === i) {
+                    btn.className = 'erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-indigo-600/20 border-indigo-500 text-white shadow-lg';
+                } else {
+                    btn.className = 'erp-tour-tab shrink-0 px-4 py-3 rounded-2xl text-left border transition-all cursor-pointer bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white';
+                }
+            });
+        };
+
+        window.navegarTourERP = function(delta) {
+            window.trocarAbaTourERP(window._erpTourIndex + delta);
+        };
+
+        window.abrirLightboxERP = function() {
+            const lb = document.getElementById('erp-lightbox');
+            if (!lb) return;
+            const s = window._erpTourSlides[window._erpTourIndex];
+            document.getElementById('erp-lb-img').src = s.img;
+            document.getElementById('erp-lb-title').textContent = s.title;
+            lb.classList.remove('hidden');
+        };
+
+        window.fecharLightboxERP = function() {
+            const lb = document.getElementById('erp-lightbox');
+            if (lb) lb.classList.add('hidden');
+        };
+
+        document.addEventListener('keydown', function(e) {
+            const lb = document.getElementById('erp-lightbox');
+            if (!lb || lb.classList.contains('hidden')) return;
+            if (e.key === 'Escape') window.fecharLightboxERP();
+            if (e.key === 'ArrowRight') window.navegarTourERP(1);
+            if (e.key === 'ArrowLeft') window.navegarTourERP(-1);
+        });
+
         lucide.createIcons();
 
         window._lpTabelaPrecos = {
