@@ -101,7 +101,7 @@
                             <div class="flex items-center justify-between gap-2">
                                 <span class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-xl">🛡️</span>
                                 <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                                    <span id="ver-agente" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-indigo-200 border border-indigo-500/30">v311226-1506</span>
+                                    <span id="ver-agente" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-indigo-200 border border-indigo-500/30">v311226-1539</span>
                                     <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Agente RMM</span>
                                 </div>
                             </div>
@@ -115,8 +115,8 @@
                         </div>
 
                         <div class="mt-5 space-y-2.5">
-                            <a id="btn-dl-agente" href="https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe?v=311226-1506" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-900/30 transition-all active:scale-[0.99]">
-                                ⬇️ Baixar GitechRMM-Instalador.exe
+                            <a id="btn-dl-agente" href="https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe?v=311226-1539" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-900/30 transition-all active:scale-[0.99]">
+                                ⬇️ Baixar GitechRMM-Instalador.exe?v=311226-1539
                             </a>
                             <button type="button" onclick="copiarLink('https://gitecherp.com.br/agente', 'Atalho Agente (/agente)')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-medium transition-colors cursor-pointer">
                                 <span class="truncate">📋 Atalho direto (/agente)</span>
@@ -201,7 +201,7 @@
             var fontes = [
                 { id: 'ver-remoto', btnId: 'btn-dl-remoto', baseHref: 'https://cdn.gitecherp.com.br/remoto/Gitech-Remote.exe', url: 'https://cdn.gitecherp.com.br/remoto/versao_remoto.txt' + ts },
                 { id: 'ver-bancada', btnId: 'btn-dl-bancada', baseHref: 'https://cdn.gitecherp.com.br/GitechHUB360.exe', url: 'https://cdn.gitecherp.com.br/versao.txt' + ts },
-                { id: 'ver-agente', btnId: 'btn-dl-agente', baseHref: 'https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe', url: 'https://cdn.gitecherp.com.br/versao_agente.txt' + ts }
+                { id: 'ver-agente', btnId: 'btn-dl-agente', baseHref: 'https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe?v=311226-1539', url: 'https://cdn.gitecherp.com.br/versao_agente.txt' + ts }
             ];
             fontes.forEach(function (f) {
                 fetch(f.url, { cache: 'no-store' })
