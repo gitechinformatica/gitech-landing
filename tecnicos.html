@@ -18,7 +18,7 @@
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between antialiased selection:bg-sky-500/30">
     <main class="flex-1 flex items-center justify-center px-4 py-10">
-        <div class="w-full max-w-4xl">
+        <div class="w-full max-w-5xl">
             <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-10 relative overflow-hidden">
                 <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400"></div>
 
@@ -29,37 +29,40 @@
                         🛠️ USO INTERNO • EQUIPE TÉCNICA GITECH
                     </div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Central de Downloads Técnicos</h1>
-                    <p class="text-sm text-slate-400 max-w-xl">Links sempre atualizados com as versões oficiais mais recentes para atendimento em bancada, remoto e implantação de clientes.</p>
+                    <p class="text-sm text-slate-400 max-w-2xl">Ferramentas oficiais sempre sincronizadas com as versões mais recentes para suporte remoto, diagnóstico avançado de bancada e implantação de monitoramento RMM.</p>
                 </div>
 
                 <!-- Cards Principais -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
                     <!-- 1. Gitech Remote -->
                     <div class="bg-slate-950/75 border border-slate-800/90 hover:border-sky-500/50 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                        <div class="space-y-3">
+                        <div class="space-y-3.5">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-xl">🖥️</span>
-                                <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                                    <span id="ver-remoto" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-sky-200 border border-sky-500/30">v1.5.5+83</span>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">Avulso / Fixo</span>
+                                <span class="w-10 h-10 shrink-0 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-xl">🖥️</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span id="ver-remoto" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-sky-200 border border-sky-500/30 whitespace-nowrap">v1.5.5+83</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 whitespace-nowrap">Avulso / Fixo</span>
                                 </div>
                             </div>
                             <div>
                                 <h2 class="text-lg font-bold text-white">Gitech Remote</h2>
-                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Acesso remoto seguro para suporte rápido ao cliente (execução direta ou instalação fixa).</p>
+                                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Acesso remoto criptografado para suporte rápido ao cliente sem precisar instalar ou como acesso fixo assistido com reconexão automática.</p>
                             </div>
+                            <p class="text-[11px] text-sky-300/90 bg-sky-500/10 border border-sky-500/20 rounded-xl px-3 py-2 leading-snug">
+                                Sessão persistente segura por 30 dias no painel do técnico, com suporte a transferência de arquivos e conexão direta na rede local.
+                            </p>
                         </div>
 
                         <div class="mt-5 space-y-2.5">
-                            <a id="btn-dl-remoto" href="https://cdn.gitecherp.com.br/remoto/Gitech-Remote.exe?v=1.5.5+83" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow-lg shadow-sky-900/30 transition-all active:scale-[0.99]">
-                                ⬇️ Baixar Gitech-Remote.exe
+                            <a id="btn-dl-remoto" href="https://cdn.gitecherp.com.br/remoto/Gitech-Remote.exe?v=1.5.5+83" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow-lg shadow-sky-900/30 transition-all active:scale-[0.99] whitespace-nowrap">
+                                ⬇️ Baixar Gitech Remote
                             </a>
-                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/remoto', 'Link do Portal Cliente')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-medium transition-colors cursor-pointer">
-                                <span class="truncate">📋 Portal Cliente (/remoto)</span>
+                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/remoto', 'Link para o Cliente')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap">
+                                <span>📋 Link para o Cliente</span>
                                 <span class="text-[10px] text-sky-400 font-bold shrink-0">COPIAR</span>
                             </button>
-                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/remotoinstalacao', 'Link Modo Técnico (Instalação Fixa)')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-medium transition-colors cursor-pointer">
-                                <span class="truncate">📋 Modo Técnico (/remotoinstalacao)</span>
+                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/remotoinstalacao', 'Link Instalação Fixa')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap">
+                                <span>📋 Link Instalação Fixa</span>
                                 <span class="text-[10px] text-amber-400 font-bold shrink-0">COPIAR</span>
                             </button>
                         </div>
@@ -67,29 +70,29 @@
 
                     <!-- 2. GitechHUB 360 Bancada -->
                     <div class="bg-slate-950/75 border border-slate-800/90 hover:border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                        <div class="space-y-3">
+                        <div class="space-y-3.5">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl">🧰</span>
-                                <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                                    <span id="ver-bancada" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-200 border border-emerald-500/30">v5.0.54</span>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Bancada</span>
+                                <span class="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl">🧰</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span id="ver-bancada" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-200 border border-emerald-500/30 whitespace-nowrap">v5.0.54</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 whitespace-nowrap">Bancada</span>
                                 </div>
                             </div>
                             <div>
                                 <h2 class="text-lg font-bold text-white">GitechHUB 360 Bancada</h2>
-                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Diagnóstico completo, estresse, teste de memória RAM, saúde de SSD/HD e reparos do Windows.</p>
+                                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Diagnóstico completo de hardware, saúde S.M.A.R.T. de SSD/HD, estresse CPU/GPU, MemTest RAM e reparos SFC/DISM/CHKDSK do Windows.</p>
                             </div>
                             <p class="text-[11px] text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-2 leading-snug">
-                                Liberação automática na rede da Loja Gitech. Fora da loja, utilize o Token 24h gerado no RMM.
+                                Gera laudo Pré × Pós-serviço integrado à OS do ERP. Liberação automática na rede da Loja Gitech; fora dela, use o Token 24h do RMM.
                             </p>
                         </div>
 
                         <div class="mt-5 space-y-2.5">
-                            <a id="btn-dl-bancada" href="https://cdn.gitecherp.com.br/GitechHUB360.exe?v=5.0.54" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-900/30 transition-all active:scale-[0.99]">
-                                ⬇️ Baixar GitechHUB360.exe
+                            <a id="btn-dl-bancada" href="https://cdn.gitecherp.com.br/GitechHUB360.exe?v=5.0.54" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-900/30 transition-all active:scale-[0.99] whitespace-nowrap">
+                                ⬇️ Baixar Bancada 360
                             </a>
-                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/hub360', 'Atalho Bancada (/hub360)')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-medium transition-colors cursor-pointer">
-                                <span class="truncate">📋 Atalho direto (/hub360)</span>
+                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/hub360', 'Link de Download Direto')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap">
+                                <span>📋 Link de Download Direto</span>
                                 <span class="text-[10px] text-emerald-400 font-bold shrink-0">COPIAR</span>
                             </button>
                         </div>
@@ -97,29 +100,29 @@
 
                     <!-- 3. GitechHUB 360 Agent (Instalador) -->
                     <div class="bg-slate-950/75 border border-slate-800/90 hover:border-indigo-500/50 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                        <div class="space-y-3">
+                        <div class="space-y-3.5">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-xl">🛡️</span>
-                                <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                                    <span id="ver-agente" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-indigo-200 border border-indigo-500/30">v311226-1539</span>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Agente RMM</span>
+                                <span class="w-10 h-10 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-xl">🛡️</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span id="ver-agente" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-indigo-200 border border-indigo-500/30 whitespace-nowrap">v311226-1539</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 whitespace-nowrap">Agente RMM</span>
                                 </div>
                             </div>
                             <div>
                                 <h2 class="text-lg font-bold text-white">GitechHUB 360 Agent</h2>
-                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Monitoramento RMM, Sentinel EDR local, Web Shield e integração automática ao Gitech Remote.</p>
+                                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Monitoramento RMM 24h como serviço protegido (SYSTEM), Sentinel EDR local, Web Shield e integração nativa ao Gitech Remote.</p>
                             </div>
                             <p class="text-[11px] text-indigo-300/90 bg-indigo-500/10 border border-indigo-500/20 rounded-xl px-3 py-2 leading-snug">
-                                Instala ou atualiza (1 clique) o Agente RMM como serviço do Windows já integrado ao Gitech Remote.
+                                Instala, repara ou atualiza em 1 clique com auto-update e auto-cura automática. Troca de cliente ou desinstalação exige Token 24h.
                             </p>
                         </div>
 
                         <div class="mt-5 space-y-2.5">
-                            <a id="btn-dl-agente" href="https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe?v=311226-1539" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-900/30 transition-all active:scale-[0.99]">
-                                ⬇️ Baixar GitechRMM-Instalador.exe?v=311226-1539
+                            <a id="btn-dl-agente" href="https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe?v=311226-1539" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-900/30 transition-all active:scale-[0.99] whitespace-nowrap">
+                                ⬇️ Baixar Instalador RMM
                             </a>
-                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/agente', 'Atalho Agente (/agente)')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-medium transition-colors cursor-pointer">
-                                <span class="truncate">📋 Atalho direto (/agente)</span>
+                            <button type="button" onclick="copiarLink('https://gitecherp.com.br/agente', 'Link de Download Direto')" class="w-full inline-flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap">
+                                <span>📋 Link de Download Direto</span>
                                 <span class="text-[10px] text-indigo-400 font-bold shrink-0">COPIAR</span>
                             </button>
                         </div>
@@ -201,7 +204,7 @@
             var fontes = [
                 { id: 'ver-remoto', btnId: 'btn-dl-remoto', baseHref: 'https://cdn.gitecherp.com.br/remoto/Gitech-Remote.exe', url: 'https://cdn.gitecherp.com.br/remoto/versao_remoto.txt' + ts },
                 { id: 'ver-bancada', btnId: 'btn-dl-bancada', baseHref: 'https://cdn.gitecherp.com.br/GitechHUB360.exe', url: 'https://cdn.gitecherp.com.br/versao.txt' + ts },
-                { id: 'ver-agente', btnId: 'btn-dl-agente', baseHref: 'https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe?v=311226-1539', url: 'https://cdn.gitecherp.com.br/versao_agente.txt' + ts }
+                { id: 'ver-agente', btnId: 'btn-dl-agente', baseHref: 'https://cdn.gitecherp.com.br/GitechRMM-Instalador.exe', url: 'https://cdn.gitecherp.com.br/versao_agente.txt' + ts }
             ];
             fontes.forEach(function (f) {
                 fetch(f.url, { cache: 'no-store' })
