@@ -351,7 +351,29 @@
       };
 
       var tooltip = document.getElementById('tooltip');
-      var refreshTimer = 60;
+      var CICLO_MS = 5 * 60 * 1000;
+      var proxCheckMs = 0;
+      var ultimoFetchMs = 0;
+
+      function fmtTempo(seg) {
+        var s = Math.max(0, Math.floor(seg));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        if (m > 0) return m + 'm ' + (r < 10 ? '0' : '') + r + 's';
+        return r + 's';
+      }
+
+      function atualizarBarraTempo(data) {
+        var el = document.getElementById('lastUpdate');
+        if (!data) return;
+        var upd = data.atualizado_em_brt || 'agora';
+        var rest = Math.ceil((proxCheckMs - Date.now()) / 1000);
+        if (rest > 0) {
+          el.textContent = 'Última verificação: ' + upd + ' (horário de Brasília) • Próxima verificação em ' + fmtTempo(rest);
+        } else {
+          el.textContent = 'Última verificação: ' + upd + ' (horário de Brasília) • Aguardando nova leitura...';
+        }
+      }
 
       function fmtPct(v) {
         return Number(v || 0).toFixed(2).replace('.', ',') + '%';
@@ -391,9 +413,9 @@
         document.getElementById('heroSub').textContent = hTexts[1];
         document.getElementById('heroUptime').textContent = fmtPct(data.uptime_geral !== undefined ? data.uptime_geral : 100);
 
-        var upd = data.atualizado_em_brt || 'agora';
-        document.getElementById('lastUpdate').textContent =
-          'Última verificação: ' + upd + ' (horário de Brasília) • Atualização automática em ' + refreshTimer + 's';
+        var isoMs = Date.parse(data.atualizado_iso || '');
+        proxCheckMs = !isNaN(isoMs) ? (isoMs + CICLO_MS) : (Date.now() + CICLO_MS);
+        atualizarBarraTempo(data);
 
         var svcs = Array.isArray(data.servicos) ? data.servicos : [];
         var html = '';
@@ -468,6 +490,7 @@
 
       var lastData = null;
       function carregar() {
+        ultimoFetchMs = Date.now();
         fetch('status.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) {
             if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -475,7 +498,6 @@
           })
           .then(function (d) {
             lastData = d;
-            refreshTimer = 60;
             render(d);
           })
           .catch(function () {
@@ -484,13 +506,10 @@
       }
 
       setInterval(function () {
-        refreshTimer -= 1;
-        if (refreshTimer <= 0) {
+        if (!lastData) return;
+        atualizarBarraTempo(lastData);
+        if (Date.now() >= proxCheckMs && (Date.now() - ultimoFetchMs) >= 15000) {
           carregar();
-        } else if (lastData) {
-          document.getElementById('lastUpdate').textContent =
-            'Última verificação: ' + (lastData.atualizado_em_brt || 'agora') +
-            ' (horário de Brasília) • Atualização automática em ' + refreshTimer + 's';
         }
       }, 1000);
 
